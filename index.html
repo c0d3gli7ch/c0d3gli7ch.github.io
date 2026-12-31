@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nitin Tiwari, payment security</title>
+<meta name="description" content="Nitin Tiwari works in payment security, cryptography, network security and offensive security. Follow one card payment through PCI PIN, PCI Secure Software, network security, PCI DSS, cryptography, blockchain, privacy and offensive security.">
+<meta name="claude:search" content="Portfolio website of Nitin Tiwari, a payment security and GRC consultant. It tells the story of one dinner paid by card and stops at each skill along the way, with working demos of a PIN block, a memory search, network segmentation, card number protection, a key ceremony and a Merkle tree. Scripted agent cursors build and test each section, over liquid and particle effects.">
+<link rel="canonical" href="https://c0d3gli7ch.github.io/">
+<meta property="og:title" content="Nitin Tiwari, payment security">
+<meta property="og:description" content="One dinner, paid by card, followed from the PIN pad to the audit report.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://c0d3gli7ch.github.io/">
+<meta property="og:image" content="https://c0d3gli7ch.github.io/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#8df0b4">
+<link rel="icon" href="assets/favicon.png">
+<link rel="preload" href="fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+<noscript><style>.still{display:block!important}</style></noscript>
+<script>
+// Hide the page only if the build animation can run; show it anyway if the script never arrives.
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){const r=document.documentElement;r.classList.add('live');setTimeout(()=>{if(!window.built)r.classList.remove('live')},6000)}
+</script>
+</head>
+<body>
+
+<header class="hero" id="top">
+  <div class="surface">
+    <nav class="links" aria-label="Profiles">
+      <a href="https://github.com/c0d3gli7ch">GitHub</a>
+      <a href="https://www.linkedin.com/in/tiwarinitin07/">LinkedIn</a>
+      <a href="mailto:c0d3_0x@protonmail.ch">Email</a>
+    </nav>
+    <h1 id="name"><span>Nitin</span> <span>Tiwari</span></h1>
+    <p id="statement">I assess card payments from the PIN pad to the audit report, and I came to it from offensive security.</p>
+    <p id="cue"><a href="#receipt">Follow one payment through my work</a></p>
+  </div>
+  <p id="prompt" aria-hidden="true"></p>
+  <img class="still" src="assets/figure-engraved.png" alt="" width="1000" height="1000">
+  <canvas id="liquid" aria-hidden="true"></canvas>
+  <div class="ask" id="ask" role="group" aria-labelledby="ask-label">
+    <p id="ask-label">Have the agents rebuild this page for</p>
+    <div class="who">
+      <button type="button" data-for="payments" aria-pressed="true">A payments team</button>
+      <button type="button" data-for="recruiter" aria-pressed="false">A recruiter</button>
+      <button type="button" data-for="security" aria-pressed="false">A security team</button>
+    </div>
+  </div>
+</header>
+
+<p id="strip" class="up" aria-hidden="true"><span>The payment is now</span> <b></b></p>
+
+<main id="main">
+
+<section id="receipt" class="black" data-title="The story" data-form="₹6,200 on a card reader">
+  <img class="scene" src="assets/dinner.png" alt="Engraved drawing of a dinner table. A card reader shows ₹6,200 and asks for a PIN." width="1800" height="1200" data-part>
+  <div class="wrap">
+    <div class="tale" data-part>
+      <h2 data-ru="Ужин на двоих, оплата картой">Dinner for two, paid by card</h2>
+      <p class="lead">The waiter brings a card reader to the table. It feels instant, but on its way to the bank the payment passes through every stop on this receipt. Each stop is a skill I work with, shown doing its job.</p>
+    </div>
+    <div class="slip" data-part>
+      <p class="slip-top"><b>Nitin Tiwari</b><span>Table 4</span></p>
+      <ol id="slip-lines"></ol>
+      <p class="slip-sum"><b>Dinner for two</b><b>₹6,200</b></p>
+      <p class="slip-end">Card ending 1111. An invented payment on a published test number.</p>
+    </div>
+  </div>
+</section>
+
+<section id="pin" class="mint" data-title="PCI PIN" data-item="Entering the PIN" data-skill="PCI PIN Security" data-form="an encrypted PIN block">
+  <div class="wrap">
+    <div class="head" data-part>
+      <h2>PCI PIN Security</h2>
+      <p class="lead">The reader asks for four digits. From the first key press, that PIN must never exist in readable form outside protected hardware.</p>
+    </div>
+    <div class="pinlab">
+      <div class="reader" data-part>
+        <div class="reader-face"><span>Dinner for two</span><b>₹6,200</b><span class="dots" id="dots">Enter PIN</span></div>
+        <div class="keys" id="keys" aria-hidden="true"></div>
+      </div>
+      <div class="flow" data-part>
+        <div class="inside">
+          <p>Inside the reader only</p>
+          <h3>PIN, length and random padding</h3><div class="mono" id="pin-field"></div>
+          <h3>Card number</h3><div class="mono" id="pan-field"></div>
+        </div>
+        <div class="outside">
+          <h3 id="pin-under">What leaves the reader</h3><div class="mono big" id="pin-block"></div>
+          <p id="pin-note" aria-live="polite">Nothing yet. The PIN has not been entered.</p>
+          <button type="button" class="go" data-auto="Testing the PIN pad">Enter a random PIN</button>
+        </div>
+      </div>
+    </div>
+    <div class="did" data-part>
+      <p>I completed the PCI PIN assessment for an mPOS and payment solutions provider. It covered PIN protection, cryptographic key management, key lifecycle controls, and HSM and device security.</p>
+      <p class="how">The demo builds a real ISO 9564 format 4 PIN block with AES in your browser. The agents pick the PIN, so nobody types a real one.</p>
+    </div>
+  </div>
+</section>
+
+<section id="software" class="white" data-title="PCI Secure Software and memory forensics" data-item="The reader’s software" data-skill="PCI Secure Software, memory forensics" data-form="bytes in the reader’s memory">
+  <div class="wrap">
+    <div class="head" data-part>
+      <h2>Secure software and memory forensics</h2>
+      <p class="lead">The app inside the reader has to hold the card number for a moment to do its job. Memory forensics shows whether it ever let go.</p>
+    </div>
+    <div class="dump" data-part>
+      <div class="dump-bar"><p id="dump-note" aria-live="polite">Memory captured from the payment app after the sale.</p>
+        <button type="button" class="go" data-auto="Searching the memory">Search for card numbers</button></div>
+      <div class="bytes" id="bytes" role="img" aria-label="Hex dump of the payment app’s memory"></div>
+    </div>
+    <div class="did three">
+      <div data-part><h3>PCI Secure Software Standard</h3><p>Version 2.0, January 2026. Its third objective is the one on screen: sensitive assets are stored securely and kept only as long as necessary.</p></div>
+      <div data-part><h3>Memory forensics</h3><p>Capture the process, search for card and track data, confirm hits with a Luhn check, then look again after the software says it has cleaned up.</p></div>
+      <div data-part><h3>Reading what software does</h3><p>Malware analysis, C and Assembly, and exploit development. The same skills that find a flaw show whether a fix works.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="network" class="black" data-title="Network and cloud security" data-item="The network" data-skill="Segmentation, AWS, GCP, Azure" data-form="a packet on a shared network">
+  <div class="wrap">
+    <div class="head" data-part>
+      <h2 data-ru="Безопасность сетей и облаков">Network and cloud security</h2>
+      <p class="lead">The payment leaves the table and crosses networks it shares with guest Wi-Fi, office laptops and somebody’s cloud. What else can reach it?</p>
+    </div>
+    <div class="map" data-part>
+      <div class="map-bar">
+        <div class="modes" role="group" aria-label="Network design">
+          <button type="button" data-net="seg" aria-pressed="true">Segmented</button>
+          <button type="button" data-net="flat" aria-pressed="false">Flat network</button>
+        </div>
+        <p id="net-note" aria-live="polite">Pick any system to see what it can reach.</p>
+      </div>
+      <div id="net" data-auto="Trying the guest Wi-Fi"></div>
+      <p class="scope"><b id="net-count">6 of 9</b> systems in PCI DSS scope. Filled boxes are in scope.</p>
+    </div>
+    <div class="did three">
+      <div data-part><h3>On the network</h3><p>Cardholder data environment scoping and segmentation, firewall rule review, TLS review, Wireshark, Active Directory.</p></div>
+      <div data-part><h3>In the cloud</h3><p>AWS KMS, security groups and ECS. GCP VPC Packet Mirroring for IDS/IPS. Azure App Service. Adobe Commerce and Magento.</p></div>
+      <div data-part><h3>Under test</h3><p>Nessus, ASV and internal scan analysis, and deciding which scans and penetration tests apply to each platform.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="card-data" class="mint" data-title="PCI DSS" data-item="The card number" data-skill="PCI DSS v4.0.1" data-form="a stored card number">
+  <div class="wrap">
+    <div class="head" data-part>
+      <h2>PCI DSS and the card number</h2>
+      <p class="lead">The bank says yes, and a record of the sale has to be kept. How the card number is stored decides what a thief would walk away with.</p>
+    </div>
+    <div class="vault">
+      <div class="card" data-part>
+        <p class="card-top">Test card</p>
+        <div class="chip" aria-hidden="true"></div>
+        <div class="pan" id="pan" role="img" aria-label="Card number 4111 1111 1111 1111">4111 1111 1111 1111</div>
+        <p class="card-foot">Published test number. Not a real account.</p>
+      </div>
+      <div class="method" data-part>
+        <div class="modes" role="group" aria-label="Method">
+          <button type="button" data-mode="full" aria-pressed="true">Full number</button>
+          <button type="button" data-mode="mask" aria-pressed="false">Mask</button>
+          <button type="button" data-mode="truncate" aria-pressed="false" data-auto="Truncating the number">Truncate</button>
+          <button type="button" data-mode="hash" aria-pressed="false">Hash</button>
+          <button type="button" data-mode="token" aria-pressed="false">Tokenize</button>
+          <button type="button" data-mode="encrypt" aria-pressed="false">Encrypt</button>
+        </div>
+        <div id="method-text" aria-live="polite">
+          <h3>Full number</h3>
+          <p>Readable by anyone who reaches it.</p><p>Requirement 3.5.1: a stored card number has to be unreadable.</p>
+        </div>
+      </div>
+    </div>
+    <div class="did" data-part>
+      <p>I lead PCI DSS v4.0.1 assessments: scoping, gap assessment, SAQs, ROC and AOC, defined and customized approaches, and compensating controls.</p>
+    </div>
+  </div>
+</section>
+
+<section id="keys-lab" class="white" data-title="Cryptography" data-item="The keys" data-skill="Cryptography, HSMs, key blocks" data-form="locked with a key">
+  <div class="wrap">
+    <div class="head" data-part>
+      <h2 data-ru="Криптография и управление ключами">Cryptography and key management</h2>
+      <p class="lead">Encryption only moves the problem. Whoever holds the key holds the card number, so the key gets tighter rules than the data. Here, no one person ever has it.</p>
+    </div>
+    <div class="ceremony" data-part>
+      <div class="half"><h3>Custodian 1 holds</h3><div class="mono" id="key-a"></div></div>
+      <div class="half"><h3>Custodian 2 holds</h3><div class="mono" id="key-b"></div></div>
+      <div class="hsm">
+        <div><h3>Inside the HSM</h3><p id="key-note" aria-live="polite">Waiting for both halves. Either one alone says nothing about the key.</p></div>
+        <div class="mono big" id="key-block"></div>
+        <button type="button" class="go" data-auto="Running the key ceremony">Combine both halves</button>
+      </div>
+      <dl class="legend" id="legend" hidden>
+        <div><dt>D</dt><dd>Wrapped with AES</dd></div><div><dt>0112</dt><dd>112 characters long</dd></div><div><dt>P0</dt><dd>For encrypting PINs, nothing else</dd></div><div><dt>A</dt><dd>An AES key</dd></div><div><dt>E</dt><dd>The reader may encrypt, not decrypt</dd></div><div><dt>00</dt><dd>No version number</dd></div><div><dt>N</dt><dd>The reader may not pass it on</dd></div><div><dt>0000</dt><dd>No optional blocks, reserved</dd></div>
+      </dl>
+    </div>
+    <ol class="run" data-part><li>Generate</li><li>Distribute</li><li>Load</li><li>Use</li><li>Rotate</li><li>Destroy</li></ol>
+    <div class="did three">
+      <div data-part><h3>Keys</h3><p>Key lifecycle management, HSMs, TR-31 and ISO 20038 key blocks, AWS KMS.</p></div>
+      <div data-part><h3>Data</h3><p>PIN protection, tokenization, hashing, and strong cryptography for stored account data.</p></div>
+      <div data-part><h3>Transport</h3><p>TLS review, for account data on the move.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="ledger" class="mint" data-title="Blockchain" data-item="The ledger" data-skill="Merkle trees, ECDSA, Solidity" data-form="a line in a ledger">
+  <div class="wrap">
+    <div class="head" data-part>
+      <h2 data-ru="Блокчейн">Blockchain</h2>
+      <p class="lead">Dinner is now one line among the evening’s takings. How would you prove nobody changed it later? Card schemes rely on trusted parties. A blockchain relies on hashes and signatures.</p>
+    </div>
+    <div class="chain">
+      <div class="tree" id="tree" data-part></div>
+      <div class="chain-side" data-part>
+        <h3 id="sig-state">Signed</h3>
+        <p id="tree-note" aria-live="polite">Four sales, hashed in pairs up to a single root. The root is signed with ECDSA.</p>
+        <button type="button" class="go" data-auto="Tampering with a sale">Change ₹6,200 to ₹620</button>
+      </div>
+      <figure class="code" data-part>
+        <figcaption>The same check in a Solidity smart contract. It proves one sale is in the ledger from the root and two hashes, without seeing the others.</figcaption>
+<pre><code>function inLedger(
+    bytes32 sale, bytes32[] calldata proof,
+    uint256 index, bytes32 root
+) public pure returns (bool) {
+    bytes32 node = sale;
+    for (uint256 i = 0; i &lt; proof.length; i++) {
+        node = index % 2 == 0
+            ? sha256(abi.encodePacked(node, proof[i]))
+            : sha256(abi.encodePacked(proof[i], node));
+        index /= 2;
+    }
+    return node == root;
+}</code></pre>
+      </figure>
+    </div>
+    <div class="did three">
+      <div data-part><h3>Where it meets card payments</h3><p>Card networks now settle in stablecoins. Visa’s 2026 annual report counts more than 225 stablecoin-linked card programs.</p></div>
+      <div data-part><h3>The key is the money</h3><p>On a blockchain, whoever holds the private key holds the funds. Generating, storing, rotating and destroying keys matters there as much as it does in an HSM.</p></div>
+      <div data-part><h3>Smart contracts</h3><p>I write Solidity and studied blockchain in my degree, down to the hash functions, Merkle trees and ECDSA signatures underneath.</p></div>
+    </div>
+    <p class="how" data-part>The demo uses real SHA-256 and a real ECDSA signature, on the P-256 curve that browsers support. Bitcoin and Ethereum use secp256k1.</p>
+  </div>
+</section>
+
+<section id="privacy" class="white" data-title="Data protection and privacy" data-item="The guest’s details" data-skill="GDPR, DPDP Act" data-form="a record about a person">
+  <div class="wrap">
+    <div class="head" data-part>
+      <h2>Data protection and privacy</h2>
+      <p class="lead">The payment also says who had dinner, where and when. That makes it personal data, with laws of its own.</p>
+    </div>
+    <div class="person">
+      <table data-part><caption>What the restaurant holds (invented guest)</caption>
+        <thead><tr><th scope="col">Detail</th><th scope="col">Value</th><th scope="col">Why it is held</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Name</th><td>Meera N.</td><td>The booking</td></tr>
+          <tr data-consent><th scope="row">Phone</th><td><div class="val">98••• ••210</div></td><td>Marketing consent</td></tr>
+          <tr data-consent><th scope="row">Birthday</th><td><div class="val">14 February</div></td><td>Marketing consent</td></tr>
+          <tr data-consent><th scope="row">Favourite table</th><td><div class="val">4, by the window</div></td><td>Marketing consent</td></tr>
+          <tr><th scope="row">Paid</th><td>₹6,200, card ending 1111</td><td>The record of sale</td></tr>
+        </tbody>
+      </table>
+      <div class="consent" data-part>
+        <h3 id="consent-state">Consent given</h3>
+        <p id="consent-note" aria-live="polite">Three of these details are here only because the guest agreed to marketing.</p>
+        <button type="button" class="go" data-auto="Withdrawing consent">Withdraw consent</button>
+      </div>
+    </div>
+    <div class="did three">
+      <div data-part><h3>DPDP Act</h3><p>The Digital Personal Data Protection Act 2023 and the DPDP Rules, whose main duties take effect on 13 May 2027.</p></div>
+      <div data-part><h3>GDPR</h3><p>Withdrawal of consent under Article 7(3) and erasure under Article 17.</p></div>
+      <div data-part><h3>In practice</h3><p>Data flow mapping, consent and data principal rights, and privacy gap assessments.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="offense" class="black" data-title="Offensive security and forensics" data-item="The way in" data-skill="OSCP, malware, forensics" data-form="a target">
+  <img class="shade" src="assets/silhouette.png" alt="" width="1300" height="1300" loading="lazy">
+  <div class="wrap">
+    <div class="head" data-part>
+      <h2 data-ru="Пентест и цифровая криминалистика">Offensive security and forensics</h2>
+      <p class="lead">Every stop so far is also a way in. This is the layer under the surface at the top of the page, and it is where I started: independent security research since December 2019.</p>
+    </div>
+    <dl class="ranks">
+      <div data-part><dt>OSCP</dt><dd>Offensive Security Certified Professional</dd></div>
+      <div data-part><dt>Top 1%</dt><dd>TryHackMe, global</dd></div>
+      <div data-part><dt>Top 1,000</dt><dd>HackTheBox, global</dd></div>
+      <div data-part><dt>Hall of Fame</dt><dd>Bugcrowd, 2020, for responsible disclosure</dd></div>
+      <div data-part><dt>Smart contracts</dt><dd>Solidity, Merkle trees and ECDSA signatures</dd></div>
+    </dl>
+    <div class="did three">
+      <div data-part><h3>Getting in</h3><p>Burp Suite, Metasploit, Mimikatz, C2 and exploit development, on Kali and Parrot.</p></div>
+      <div data-part><h3>Working out what happened</h3><p>Memory forensics, digital forensics with Autopsy, and malware analysis. CSIL Certified Investigator.</p></div>
+      <div data-part><h3>Seeing it coming</h3><p>Threat intelligence, threat hunting and OSINT.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="vendors" class="mint" data-title="Third-party risk" data-item="The other companies" data-skill="Third-party risk management" data-form="in someone else’s hands">
+  <div class="wrap">
+    <div class="head" data-part>
+      <h2>Third-party risk</h2>
+      <p class="lead">The restaurant did almost none of this itself. A reader provider and a cloud host did, and either one can let it down.</p>
+    </div>
+    <div class="share">
+      <table id="matrix" data-part><caption>Who is responsible for what (sample matrix)</caption></table>
+      <div class="consent" data-part>
+        <h3 id="party">The restaurant</h3>
+        <p id="party-note" aria-live="polite"></p>
+      </div>
+    </div>
+    <div class="did" data-part>
+      <p>I evaluate card processors, PSPs, cloud and hosting providers, validate their AOCs and responsibility matrices, and assess how clients monitor them under PCI DSS requirements 12.8 and 12.9.</p>
+    </div>
+  </div>
+</section>
+
+<section id="frameworks" class="white" data-title="Security frameworks" data-item="The whole picture" data-skill="NIST CSF 2.0, ISO/IEC 27001" data-form="evidence">
+  <div class="wrap">
+    <div class="head" data-part>
+      <h2>Security frameworks</h2>
+      <p class="lead">One dinner, and every control it leaned on, laid out against the six functions of NIST CSF 2.0.</p>
+    </div>
+    <div class="csf">
+      <div data-part><h3>Govern</h3><ul><li><a href="#vendors">Third-party risk</a></li><li><a href="#privacy">Privacy law</a></li></ul></div>
+      <div data-part><h3>Identify</h3><ul><li><a href="#network">Scoping</a></li><li><a href="#network">Scan analysis</a></li><li><a href="#privacy">Data flow mapping</a></li></ul></div>
+      <div data-part><h3>Protect</h3><ul><li><a href="#pin">PIN protection</a></li><li><a href="#network">Segmentation</a></li><li><a href="#card-data">Card numbers</a></li><li><a href="#keys-lab">Keys</a></li></ul></div>
+      <div data-part><h3>Detect</h3><ul><li><a href="#network">Packet Mirroring</a></li><li><a href="#offense">Threat hunting</a></li></ul></div>
+      <div data-part><h3>Respond</h3><ul><li><a href="#software">Memory forensics</a></li><li><a href="#offense">Malware analysis</a></li></ul></div>
+      <div data-part><h3>Recover</h3><p>Not needed tonight. Dinner went fine.</p></div>
+    </div>
+    <dl class="lens">
+      <div data-part><dt>ISO/IEC 27001</dt><dd>The management system that keeps controls running</dd></div>
+      <div data-part><dt>MITRE ATT&amp;CK</dt><dd>How attackers behave, technique by technique</dd></div>
+      <div data-part><dt>MITRE D3FEND</dt><dd>Which countermeasure answers which technique</dd></div>
+      <div data-part><dt>Cyber Kill Chain</dt><dd>The stages of an intrusion, from first look to goal</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section id="clients" class="mint" data-title="Who I work with" data-item="Who it’s for" data-skill="Banks, fintechs, payment providers" data-form="one of many">
+  <div class="wrap">
+    <h2 class="reach" data-part>I’ve worked on PCI&nbsp;DSS, PCI&nbsp;PIN, Secure Software and Secure&nbsp;SLC assessments for banks, fintechs, payment providers and software companies across India, Southeast Asia, the Middle East, Africa, Europe and the US.</h2>
+  </div>
+</section>
+
+<section id="toolkit" class="white" data-title="Code and automation" data-item="The tools behind it" data-skill="Python, C, Go, SQL and eight more" data-form="checked by code">
+  <div class="wrap">
+    <div class="head" data-part>
+      <h2 data-ru="Код и автоматизация">Code and automation</h2>
+      <p class="lead">Every stop at this dinner can be tested with a few lines of code. Here is one small job in each language I write. Pick one to see the code and what it printed.</p>
+    </div>
+    <div class="bench">
+      <div class="langs" id="langs" data-part></div>
+      <div class="editor" id="editor" data-part>
+        <p class="editor-job" id="ed-job"></p>
+        <p class="editor-bar"><b id="ed-file"></b><a id="ed-stop" href="#card-data"></a></p>
+        <pre class="source"><code id="ed-code"></code></pre>
+        <pre class="output"><code id="ed-out"></code></pre>
+      </div>
+    </div>
+    <div class="auto">
+      <h3 data-part>What I have built for PCI DSS assessments</h3>
+      <div class="tally" data-part>
+        <p><b>276</b>assessment questions across on-premises and cloud environments</p>
+        <p><b>59</b>scoping questions, organized by audit session</p>
+      </div>
+      <div class="did three">
+        <div data-part><h3>ROC to AOC mapping</h3><p>Python that maps the Report on Compliance into the Attestation of Compliance.</p></div>
+        <div data-part><h3>Evidence cross-checking</h3><p>Python that cross-checks the evidence behind an assessment.</p></div>
+        <div data-part><h3>Document generation</h3><p>Python that writes assessment documents. I also developed ASPM templates and server inventory formats for ROC use.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="credentials" class="mint" data-title="Certifications and education">
+  <div class="wrap">
+    <div class="head" data-part>
+      <h2>Certifications and education</h2>
+    </div>
+    <dl class="facts">
+      <div data-part><dt>Certifications</dt><dd><ul>
+        <li>Offensive Security Certified Professional (OSCP)</li>
+        <li>OPSWAT OSFA and ICIP</li>
+        <li>Network Security Specialist (ICSI)</li>
+        <li>CSIL Certified Investigator</li>
+        <li>DFIR, Autopsy</li>
+        <li>Microsoft Active Directory Domain Services</li></ul></dd></div>
+      <div data-part><dt>Education</dt><dd><ul>
+        <li>MCA, Cyber Security. Jain (Deemed-to-be University), May 2025. CGPA 8.26 / 10</li>
+        <li>Computer Science. Savitribai Phule Pune University, October 2022. CGPA 8.71 / 10</li></ul></dd></div>
+      <div data-part><dt>Languages</dt><dd>English, native or bilingual. Russian, elementary</dd></div>
+    </dl>
+  </div>
+</section>
+
+</main>
+
+<footer id="contact" class="black" data-title="Contact" data-form="approved">
+  <div class="wrap">
+    <h2 data-part data-ru="Ужин оплачен">Dinner is paid for</h2>
+    <p class="lead" data-part>If your payments need the same attention, write to me.</p>
+    <p class="mail" data-part><a href="mailto:c0d3_0x@protonmail.ch">c0d3_0x@protonmail.ch</a></p>
+    <p class="more" data-part><a href="https://www.linkedin.com/in/tiwarinitin07/">LinkedIn</a> <a href="https://github.com/c0d3gli7ch">GitHub</a></p>
+    <p class="fine">The agents are a scripted animation, not a live AI. The career facts come from my resume. The dinner, the guest and the ledger are invented for the demos.</p>
+  </div>
+</footer>
+
+<aside class="dock" id="dock" aria-label="Page build">
+  <div class="log" id="log" hidden>
+    <div class="log-in">
+      <nav class="plan" id="plan" aria-label="Sections"></nav>
+      <div class="log-side"><ol id="log-list"></ol><button type="button" id="replay">Replay the build</button></div>
+    </div>
+  </div>
+  <div class="bar">
+    <span class="slots" aria-hidden="true"><i data-slot="scope"></i><i data-slot="build"></i><i data-slot="review"></i></span>
+    <span id="now-text">Build log</span>
+    <span class="ticks" id="ticks" aria-hidden="true"></span>
+    <button type="button" id="skip" hidden>Skip</button>
+    <button type="button" id="now" aria-expanded="false" aria-controls="log">All sections</button>
+  </div>
+</aside>
+
+<canvas id="dust" aria-hidden="true"></canvas>
+<div id="crew" aria-hidden="true"></div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
